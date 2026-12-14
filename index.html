@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carryover: join the waitlist</title>
+<meta name="description" content="Strength and conditioning programs for your sport, your level and your schedule. Switch sports anytime and your progress carries over. Join the waitlist for early access and founder pricing.">
+<meta name="theme-color" content="#121214">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Carryover: one coach for every sport you play">
+<meta property="og:description" content="Join the waitlist for early access and founder pricing.">
+<meta property="og:url" content="https://jcsperformance.github.io/carryover-site/">
+<meta property="og:image" content="https://jcsperformance.github.io/carryover-site/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Barlow Condensed"; font-style: italic; font-weight: 800; font-display: swap; src: url(fonts/barlow-condensed-latin-800-italic.woff2) format("woff2"); }
+  @font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2"); }
+
+  :root {
+    color-scheme: dark;
+    --bg: #121214;
+    --card: #1C1C1E;
+    --field: #141416;
+    --line: #2E2E33;
+    --line-strong: #3A3A41;
+    --text: #F4F4F6;
+    --muted: #A8A8AF;
+    --faint: #7C7C84;
+    --blue: #2F7BFF;
+    --orange: #FF7A1A;
+    --danger: #FF6B6B;
+    --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+    --body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+    font: 17px/1.55 var(--body); overflow-x: hidden;
+  }
+
+  /* the logo's split stroke, echoed large and faint behind the page */
+  .stripe {
+    position: fixed; top: -20vh; right: -18vw; width: 34vw; min-width: 220px; height: 150vh;
+    transform: skewX(-19deg); pointer-events: none; opacity: .13; z-index: 0;
+    background: linear-gradient(90deg, var(--blue) 0 42%, var(--orange) 42% 100%);
+    filter: blur(1px);
+  }
+
+  .wrap {
+    position: relative; z-index: 1; max-width: 1080px; margin: 0 auto;
+    padding: max(28px, env(safe-area-inset-top)) 22px max(40px, env(safe-area-inset-bottom));
+  }
+  header { display: flex; align-items: center; justify-content: space-between; }
+  .logo { width: 156px; height: auto; display: block; }
+  .badge {
+    font: 700 13px/1 var(--display); letter-spacing: .14em; text-transform: uppercase;
+    color: var(--orange); border: 1px solid rgba(255,122,26,.45); border-radius: 999px; padding: 8px 12px 7px;
+  }
+
+  .grid { display: grid; gap: 30px; margin-top: 40px; grid-template-areas: "intro" "card" "points"; }
+  .intro { grid-area: intro; } .card { grid-area: card; } .points { grid-area: points; }
+  @media (min-width: 920px) {
+    .grid { grid-template-columns: 1.1fr .9fr; grid-template-areas: "intro card" "points card"; column-gap: 64px; row-gap: 0; align-items: end; margin-top: 64px; }
+    .grid .points { align-self: start; margin-top: 30px; }
+    .logo { width: 188px; }
+  }
+
+  h1 {
+    margin: 0; font: italic 800 clamp(46px, 13.2vw, 82px)/.9 var(--display);
+    text-transform: uppercase; letter-spacing: .005em;
+  }
+  h1 .hl { color: var(--orange); }
+  .lede { margin: 18px 0 0; color: var(--muted); font-size: 18px; max-width: 34em; }
+
+  .points { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 18px; }
+  .points li { display: grid; grid-template-columns: 14px 1fr; gap: 14px; align-items: start; }
+  .tick {
+    width: 9px; height: 30px; margin-top: 3px; transform: skewX(-19deg); border-radius: 1px;
+    background: linear-gradient(90deg, var(--blue) 0 42%, var(--orange) 42% 100%);
+  }
+  .points strong { display: block; font: 800 21px/1.15 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+  .points span { color: var(--muted); font-size: 16px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px 20px 22px;
+    box-shadow: 0 30px 80px -40px rgba(0,0,0,.8);
+  }
+  @media (min-width: 420px) { .card { padding: 28px 26px 24px; } }
+  .card h2 { margin: 0; font: italic 800 34px/1 var(--display); text-transform: uppercase; }
+  .card .sub { margin: 8px 0 22px; color: var(--muted); font-size: 16px; }
+
+  legend { padding: 0; }
+  label, legend { display: block; font-weight: 600; font-size: 15px; margin: 0 0 8px; color: var(--text); }
+  .field { margin-bottom: 18px; }
+  input[type=email], input[type=text] {
+    width: 100%; height: 54px; padding: 0 16px; border-radius: 12px;
+    background: var(--field); color: var(--text); border: 1px solid var(--line-strong);
+    font: 17px var(--body); outline: none; transition: border-color .15s, box-shadow .15s;
+    -webkit-appearance: none; appearance: none;
+  }
+  input::placeholder { color: var(--faint); }
+  input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47,123,255,.28); }
+  input[aria-invalid=true] { border-color: var(--danger); }
+
+  fieldset { border: 0; padding: 0; margin: 0 0 8px; min-width: 0; }
+  .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .roles input { position: absolute; opacity: 0; pointer-events: none; }
+  .roles label {
+    margin: 0; height: 48px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    border-radius: 12px; border: 1px solid var(--line-strong); background: var(--field); color: var(--muted);
+    font: 800 18px/1 var(--display); text-transform: uppercase; letter-spacing: .03em;
+    transition: background .15s, color .15s, border-color .15s; user-select: none;
+  }
+  .roles input:checked + label { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .roles input:focus-visible + label { box-shadow: 0 0 0 3px rgba(47,123,255,.45); }
+  .roles.invalid label { border-color: var(--danger); }
+  .hint { margin: 8px 0 0; color: var(--faint); font-size: 13.5px; }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  button.cta {
+    margin-top: 18px; width: 100%; height: 58px; border: 0; border-radius: 14px; cursor: pointer;
+    background: var(--orange); color: #141416; font: 800 22px/1 var(--display); text-transform: uppercase; letter-spacing: .04em;
+    transition: transform .08s, filter .15s; -webkit-tap-highlight-color: transparent;
+  }
+  button.cta:hover { filter: brightness(1.06); }
+  button.cta:active { transform: scale(.985); }
+  button.cta:disabled { cursor: default; filter: saturate(.6) brightness(.85); }
+  button.cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  .founder {
+    display: flex; gap: 10px; align-items: center; margin: 16px 0 0; padding: 12px 14px; border-radius: 12px;
+    background: rgba(255,122,26,.09); border: 1px solid rgba(255,122,26,.28); color: #FFD2B0; font-size: 15px; line-height: 1.4;
+  }
+  .founder svg { flex: none; }
+  .error { min-height: 0; margin: 12px 0 0; color: var(--danger); font-size: 15px; }
+  .error:empty { display: none; }
+  .fine { margin: 14px 0 0; color: var(--faint); font-size: 13px; line-height: 1.5; }
+  .fine a { color: var(--muted); }
+
+  .done { text-align: left; }
+  .done[hidden], form[hidden] { display: none; }
+  .done .check {
+    width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 18px;
+    background: linear-gradient(90deg, var(--blue) 0 42%, var(--orange) 42% 100%);
+  }
+  .done h2 { font-size: 40px; }
+  .done p { color: var(--muted); margin: 10px 0 0; }
+  button.ghost {
+    margin-top: 22px; width: 100%; height: 52px; border-radius: 14px; cursor: pointer;
+    background: transparent; color: var(--text); border: 1px solid var(--line-strong);
+    font: 800 19px/1 var(--display); text-transform: uppercase; letter-spacing: .04em;
+  }
+  button.ghost:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+  footer {
+    margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--faint); font-size: 13.5px;
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="stripe" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <img class="logo" src="logo.svg" alt="Carryover" width="188" height="66">
+    <span class="badge">Coming soon to iPhone</span>
+  </header>
+
+  <div class="grid">
+    <section class="intro" aria-labelledby="pitch">
+      <h1 id="pitch">One coach for <span class="hl">every sport</span> you play.</h1>
+      <p class="lede">Strength and conditioning programs built for your sport, your level and your schedule. Switch sports anytime, and your history, notes and progress carry over.</p>
+    </section>
+
+    <ul class="points" aria-label="Why Carryover">
+        <li><i class="tick" aria-hidden="true"></i><div><strong>Built for your sport</strong><span>Soccer, snowboarding, Hyrox, powerlifting, tennis and more, plus programs for firefighters, police and military.</span></div></li>
+        <li><i class="tick" aria-hidden="true"></i><div><strong>Your progress carries over</strong><span>Your sets, notes and pinned cues follow you to your next sport. No starting from zero.</span></div></li>
+        <li><i class="tick" aria-hidden="true"></i><div><strong>Made by a coach</strong><span>Built by J.C. Sitchon, CSCS, a strength coach and former college athlete.</span></div></li>
+    </ul>
+
+    <section class="card" aria-labelledby="join">
+      <form id="form" novalidate>
+        <h2 id="join">Join the waitlist</h2>
+        <p class="sub">Be first in when early access opens.</p>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="you@email.com" required>
+        </div>
+
+        <div class="field">
+          <label for="sport">What sport or goal are you training for?</label>
+          <input id="sport" name="sport" type="text" list="sports" maxlength="120" autocomplete="off" placeholder="Soccer, Hyrox, the CPAT..." required>
+          <datalist id="sports">
+            <option value="Baseball"><option value="Basketball"><option value="Bodybuilding"><option value="Calisthenics">
+            <option value="Firefighter (CPAT)"><option value="Football"><option value="Hyrox"><option value="Law enforcement">
+            <option value="Military"><option value="Olympic weightlifting"><option value="Pickleball"><option value="Powerlifting">
+            <option value="Skiing"><option value="Snowboarding"><option value="Soccer"><option value="Strongman"><option value="Tennis">
+            <option value="General fitness">
+          </datalist>
+        </div>
+
+        <fieldset>
+          <legend id="role-legend">Which fits you best?</legend>
+          <div class="roles" id="roles" role="radiogroup" aria-labelledby="role-legend">
+            <input type="radio" name="role" id="r-athlete" value="athlete"><label for="r-athlete">Athlete</label>
+            <input type="radio" name="role" id="r-coach" value="coach"><label for="r-coach">Coach</label>
+            <input type="radio" name="role" id="r-tactical" value="tactical"><label for="r-tactical">Tactical</label>
+          </div>
+          <p class="hint">Tactical means fire, police or military, or training to get in.</p>
+        </fieldset>
+
+        <div class="hp" aria-hidden="true">
+          <label for="company">Company</label>
+          <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button class="cta" type="submit" id="submit">Join the waitlist</button>
+        <p class="error" id="error" role="alert"></p>
+
+        <p class="founder">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12.5V4a1 1 0 0 1 1-1h8.5a1 1 0 0 1 .7.3l7.5 7.5a1 1 0 0 1 0 1.4l-8.5 8.5a1 1 0 0 1-1.4 0l-7.5-7.5a1 1 0 0 1-.3-.7Z" stroke="#FF7A1A" stroke-width="1.8"/><circle cx="8" cy="8" r="1.6" fill="#FF7A1A"/></svg>
+          <span>Everyone on the list gets founder pricing at launch.</span>
+        </p>
+        <p class="fine">We'll only email you about Carryover, like early access and launch. Want off the list? Email <a href="mailto:support@jcsitchon.com">support@jcsitchon.com</a>.</p>
+      </form>
+
+      <div class="done" id="done" hidden tabindex="-1">
+        <div class="check" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h2>You're on the list.</h2>
+        <p>We'll email you when early access opens, along with your founder pricing.</p>
+        <p>Know someone who'd train with it?</p>
+        <button class="ghost" type="button" id="share">Share Carryover</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span>&copy; 2026 JCSPerformance LLC</span>
+    <a href="https://jcsperformance.github.io/carryover-privacy/">Privacy</a>
+    <a href="mailto:support@jcsitchon.com">support@jcsitchon.com</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var SUPABASE_URL = "https://gpboaawtimvytlsuklwu.supabase.co";
+  var PUBLISHABLE_KEY = "sb_publishable_WRzlTd2IDKWp3AleqxsDqw_XpxlaZRw";
+
+  var form = document.getElementById("form");
+  var email = document.getElementById("email");
+  var sport = document.getElementById("sport");
+  var roles = document.getElementById("roles");
+  var submit = document.getElementById("submit");
+  var error = document.getElementById("error");
+  var done = document.getElementById("done");
+
+  // Where the visitor came from: ?src=ig on the Instagram bio link, ?src=tt on TikTok, and so on.
+  function source() {
+    var q = new URLSearchParams(location.search);
+    var s = q.get("src") || q.get("utm_source");
+    if (!s && document.referrer) {
+      try {
+        var h = new URL(document.referrer).hostname;
+        if (/instagram/.test(h)) s = "ig";
+        else if (/tiktok/.test(h)) s = "tt";
+        else if (/youtube/.test(h)) s = "yt";
+        else if (h !== location.hostname) s = h.replace(/^www\./, "").split(".")[0];
+      } catch (e) {}
+    }
+    return (s || "direct").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 60);
+  }
+
+  function role() {
+    var r = form.querySelector("input[name=role]:checked");
+    return r ? r.value : "";
+  }
+
+  function setError(msg, field) {
+    error.textContent = msg || "";
+    email.removeAttribute("aria-invalid");
+    sport.removeAttribute("aria-invalid");
+    roles.classList.remove("invalid");
+    if (field === "email") { email.setAttribute("aria-invalid", "true"); email.focus(); }
+    if (field === "sport") { sport.setAttribute("aria-invalid", "true"); sport.focus(); }
+    if (field === "role") { roles.classList.add("invalid"); var first = roles.querySelector("input"); if (first) first.focus(); }
+  }
+
+  function showDone() {
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+  }
+
+  form.addEventListener("change", function (e) {
+    if (e.target.name === "role") roles.classList.remove("invalid");
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var em = email.value.trim();
+    var sp = sport.value.trim();
+    var ro = role();
+
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)) return setError("Please enter a valid email.", "email");
+    if (!sp) return setError("Tell us the sport or goal you're training for.", "sport");
+    if (!ro) return setError("Pick athlete, coach or tactical.", "role");
+    setError("");
+
+    // bots fill the hidden field; show them success and save nothing
+    if (document.getElementById("company").value) return showDone();
+
+    submit.disabled = true;
+    submit.textContent = "Joining...";
+
+    fetch(SUPABASE_URL + "/rest/v1/rpc/join_waitlist", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": PUBLISHABLE_KEY },
+      body: JSON.stringify({ p_email: em, p_role: ro, p_sport_goal: sp, p_source: source() })
+    }).then(function (res) {
+      if (res.ok) return showDone();
+      return res.json().catch(function () { return {}; }).then(function (body) {
+        var m = (body && body.message) || "";
+        if (m === "invalid_email") setError("Please enter a valid email.", "email");
+        else if (m === "missing_sport") setError("Tell us the sport or goal you're training for.", "sport");
+        else if (m === "invalid_role") setError("Pick athlete, coach or tactical.", "role");
+        else if (m === "busy") setError("Lots of signups right now. Please try again in a minute.");
+        else setError("Something went wrong. Please try again.");
+      });
+    }).catch(function () {
+      setError("Couldn't connect. Check your connection and try again.");
+    }).then(function () {
+      submit.disabled = false;
+      submit.textContent = "Join the waitlist";
+    });
+  });
+
+  document.getElementById("share").addEventListener("click", function () {
+    var btn = this;
+    var url = location.origin + location.pathname;
+    var data = { title: "Carryover", text: "One coach for every sport you play. Join the Carryover waitlist:", url: url };
+    if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function () {
+        btn.textContent = "Link copied";
+        setTimeout(function () { btn.textContent = "Share Carryover"; }, 2000);
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
